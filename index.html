@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f0e6">
+<title>Nuestra Boda · Comparte tus fotos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ivory: #f6f0e6;
+    --paper: #fbf7f0;
+    --ink: #2a221c;
+    --ink-soft: #6b5d50;
+    --gold: #b8955a;
+    --gold-deep: #8c6a33;
+    --foil: linear-gradient(105deg, #7d5d27 0%, #c9a45c 22%, #f3e2b0 38%, #b98f45 52%, #e6c987 70%, #8a6a30 100%);
+    --ease: cubic-bezier(.2, .7, .2, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    min-height: 100svh;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    color: var(--ink);
+    background:
+      radial-gradient(120% 60% at 50% -10%, #fffaf0 0%, transparent 60%),
+      radial-gradient(90% 50% at 50% 110%, #efe4d1 0%, transparent 70%),
+      var(--ivory);
+    overflow-x: hidden;
+  }
+  /* grano de papel */
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .35; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .25 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* marco doble tipo invitación */
+  .frame { position: fixed; inset: 12px; border: 1px solid rgba(184,149,90,.55); pointer-events: none; z-index: 1; }
+  .frame::after { content: ""; position: absolute; inset: 5px; border: .5px solid rgba(184,149,90,.35); }
+
+  .sprig { position: absolute; width: 120px; height: 72px; color: var(--gold); opacity: .75; z-index: 1; pointer-events: none; }
+  .sprig.tl { top: 22px; left: 20px; }
+  .sprig.tr { top: 22px; right: 20px; transform: scaleX(-1); }
+
+  main {
+    position: relative; z-index: 2;
+    max-width: 440px; margin: 0 auto;
+    padding: 92px 34px calc(60px + env(safe-area-inset-bottom));
+    text-align: center;
+  }
+
+  .reveal { opacity: 0; transform: translateY(14px); animation: rise 1.1s var(--ease) forwards; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+
+  .eyebrow {
+    font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: .42em; text-transform: uppercase;
+    color: var(--gold-deep); padding-left: .42em;
+  }
+
+  .monogram {
+    width: 96px; height: 96px; margin: 26px auto 18px; border-radius: 50%;
+    display: grid; place-items: center; position: relative;
+    border: 1px solid var(--gold);
+  }
+  .monogram::before { content: ""; position: absolute; inset: 4px; border-radius: 50%; border: .5px solid rgba(184,149,90,.6); }
+  .monogram span { font-size: 34px; font-style: italic; font-weight: 300; letter-spacing: .02em; }
+
+  .foil {
+    background: var(--foil); background-size: 220% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: shimmer 7s ease-in-out infinite alternate;
+  }
+  @keyframes shimmer { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+
+  h1 { font-weight: 400; line-height: .95; margin-bottom: 18px; }
+  h1 .name { display: block; font-family: 'Pinyon Script', cursive; font-size: clamp(54px, 16vw, 72px); color: var(--ink); }
+  h1 .amp { display: block; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 300; font-size: 34px; margin: 2px 0 4px; }
+
+  .date {
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+    font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: .3em; color: var(--ink-soft);
+  }
+  .date::before, .date::after { content: ""; width: 46px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+  .date::after { transform: scaleX(-1); }
+
+  .lead { margin: 34px auto 34px; max-width: 320px; font-size: 21px; font-style: italic; font-weight: 300; line-height: 1.45; color: var(--ink-soft); }
+
+  .field { margin: 0 auto 30px; max-width: 300px; }
+  .field label { display: block; font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: .32em; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 6px; }
+  .field input {
+    width: 100%; border: 0; border-bottom: 1px solid rgba(184,149,90,.6); background: transparent;
+    font: italic 300 22px 'Cormorant Garamond', serif; color: var(--ink); text-align: center; padding: 6px 4px 8px;
+    outline: none; transition: border-color .3s;
+  }
+  .field input::placeholder { color: rgba(107,93,80,.45); }
+  .field input:focus { border-bottom-color: var(--gold-deep); }
+
+  .actions { display: grid; gap: 14px; }
+  .btn {
+    position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 12px;
+    width: 100%; padding: 19px 22px; border-radius: 999px; cursor: pointer;
+    font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: .22em; text-transform: uppercase;
+    transition: transform .25s var(--ease), box-shadow .3s var(--ease);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .btn:active { transform: scale(.98); }
+  .btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+  .btn-primary {
+    background: linear-gradient(180deg, #2f2620, #1c1612); border: 1px solid #6e5428;
+    box-shadow: 0 14px 30px -16px rgba(42,34,28,.75), inset 0 1px 0 rgba(243,226,176,.18);
+  }
+  .btn-primary .label, .btn-primary svg { color: #e9d29b; }
+  .btn-primary::after {
+    content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(243,226,176,.22), transparent);
+    transform: skewX(-18deg); animation: sheen 5.5s ease-in-out 2s infinite;
+  }
+  @keyframes sheen { 0%, 70% { left: -60%; } 100% { left: 140%; } }
+  .btn-ghost { background: rgba(251,247,240,.6); border: 1px solid var(--gold); color: var(--ink); }
+  .btn-ghost svg { color: var(--gold-deep); }
+
+  .hint { margin-top: 14px; font-size: 15px; font-style: italic; color: rgba(107,93,80,.75); }
+
+  .divider { margin: 40px auto 26px; width: 120px; color: var(--gold); opacity: .8; }
+
+  .count { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-deep); min-height: 14px; }
+
+  ul.uploads { list-style: none; margin-top: 18px; display: grid; gap: 10px; text-align: left; }
+  .item {
+    display: grid; grid-template-columns: 54px 1fr; gap: 14px; align-items: center;
+    padding: 10px 14px 10px 10px; background: rgba(251,247,240,.75); border: .5px solid rgba(184,149,90,.4); border-radius: 6px;
+    animation: rise .6s var(--ease) both;
+  }
+  .item.error { cursor: pointer; border-color: rgba(160,72,52,.5); }
+  .thumb { width: 54px; height: 54px; border-radius: 4px; object-fit: cover; background: #ece2d2; display: block; }
+  .meta { min-width: 0; }
+  .meta .fname { font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .meta .status { font-size: 14px; font-style: italic; color: var(--ink-soft); margin-top: 1px; }
+  .item.done .status { color: var(--gold-deep); }
+  .item.error .status { color: #9a4634; }
+  .bar { height: 1.5px; background: rgba(184,149,90,.2); margin-top: 7px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--foil); background-size: 200% 100%; transition: width .3s ease; }
+  .bar i.sending { width: 90%; transition: width 14s cubic-bezier(.1, .7, .3, 1); }
+
+  footer { margin-top: 46px; }
+  footer .sign { font-family: 'Pinyon Script', cursive; font-size: 30px; color: var(--ink-soft); }
+  .demo { margin-top: 18px; font-size: 13px; font-style: italic; color: #9a4634; }
+
+  /* agradecimiento */
+  .thanks {
+    position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 30px;
+    background: rgba(246,240,230,.82); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    opacity: 0; pointer-events: none; transition: opacity .6s var(--ease);
+  }
+  .thanks.show { opacity: 1; pointer-events: auto; }
+  .card {
+    position: relative; text-align: center; padding: 44px 34px 38px; max-width: 340px; width: 100%;
+    background: var(--paper); border: 1px solid rgba(184,149,90,.6); box-shadow: 0 30px 60px -30px rgba(42,34,28,.45);
+    transform: translateY(10px) scale(.98); transition: transform .7s var(--ease);
+  }
+  .card::before { content: ""; position: absolute; inset: 6px; border: .5px solid rgba(184,149,90,.4); pointer-events: none; }
+  .thanks.show .card { transform: none; }
+  .card .script { font-family: 'Pinyon Script', cursive; font-size: 58px; line-height: 1; }
+  .card p { margin-top: 14px; font-size: 19px; font-style: italic; color: var(--ink-soft); line-height: 1.45; }
+  .spark { position: absolute; top: -10px; width: 6px; height: 6px; border-radius: 50%; background: var(--foil); background-size: 300% 100%; opacity: 0; animation: fall 2.6s ease-in forwards; }
+  @keyframes fall {
+    0% { opacity: 0; transform: translateY(0) scale(.6); }
+    15% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(105vh) translateX(var(--dx)) scale(1); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="frame" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><path id="leaf" d="M0 0 C 7 -9, 20 -9, 28 0 C 20 9, 7 9, 0 0 Z M0 0 L 26 0" stroke-width=".7"/></defs>
+  <symbol id="sprig" viewBox="0 0 200 120">
+    <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
+      <path d="M6 114 C 56 96, 110 66, 194 12"/>
+      <use href="#leaf" transform="translate(38 100) rotate(-75)"/>
+      <use href="#leaf" transform="translate(44 98) rotate(15)"/>
+      <use href="#leaf" transform="translate(72 86) rotate(-80)"/>
+      <use href="#leaf" transform="translate(80 82) rotate(8)"/>
+      <use href="#leaf" transform="translate(108 68) rotate(-85)"/>
+      <use href="#leaf" transform="translate(116 62) rotate(2)"/>
+      <use href="#leaf" transform="translate(142 46) rotate(-90)"/>
+      <use href="#leaf" transform="translate(150 40) rotate(-6)"/>
+      <use href="#leaf" transform="translate(176 22) rotate(-40)"/>
+    </g>
+    <g fill="currentColor"><circle cx="96" cy="80" r="2"/><circle cx="130" cy="58" r="1.6"/><circle cx="60" cy="96" r="1.6"/></g>
+  </symbol>
+  <symbol id="flourish" viewBox="0 0 120 16">
+    <path d="M2 8 H48 M72 8 H118" stroke="currentColor" stroke-width=".8"/>
+    <path d="M60 2 L66 8 L60 14 L54 8 Z" fill="none" stroke="currentColor" stroke-width=".8"/>
+    <circle cx="60" cy="8" r="1.4" fill="currentColor"/>
+  </symbol>
+</svg>
+<svg class="sprig tl" aria-hidden="true"><use href="#sprig"/></svg>
+<svg class="sprig tr" aria-hidden="true"><use href="#sprig"/></svg>
+
+<main>
+  <!-- EDITAR: iniciales, nombres y fecha -->
+  <p class="eyebrow reveal" style="animation-delay:.1s">Nuestra boda</p>
+  <div class="monogram reveal" style="animation-delay:.25s"><span class="foil">J&nbsp;·&nbsp;S</span></div>
+  <h1 class="reveal" style="animation-delay:.4s">
+    <span class="name">Juan</span>
+    <span class="amp foil">&amp;</span>
+    <span class="name">Sofia</span>
+  </h1>
+  <p class="date reveal" style="animation-delay:.55s">14 · 12 · 2026</p>
+
+  <p class="lead reveal" style="animation-delay:.7s">Ustedes ven la fiesta desde lugares que nosotros no veremos. Compartan cada momento que capturen hoy.</p>
+
+  <div class="field reveal" style="animation-delay:.85s">
+    <label for="guest">Tu nombre</label>
+    <input id="guest" type="text" placeholder="opcional" autocomplete="name" maxlength="60">
+  </div>
+
+  <div class="actions reveal" style="animation-delay:1s">
+    <button class="btn btn-primary" id="btnCamera" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.3l1.6-2.2h7.2L17.2 7h2.3A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.8" r="3.6"/></svg>
+      <span class="label">Tomar una foto</span>
+    </button>
+    <button class="btn btn-ghost" id="btnGallery" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4 17l5-4.5 3.5 3 3-2.5L20 17"/></svg>
+      <span>Elegir de la galería</span>
+    </button>
+  </div>
+  <p class="hint reveal" style="animation-delay:1.1s">Fotos y videos cortos · se guardan directamente en nuestro álbum</p>
+
+  <input id="inCamera" type="file" accept="image/*" capture="environment" hidden>
+  <input id="inGallery" type="file" accept="image/*,video/*" multiple hidden>
+
+  <svg class="divider" viewBox="0 0 120 16" aria-hidden="true"><use href="#flourish"/></svg>
+
+  <p class="count" id="count" aria-live="polite"></p>
+  <ul class="uploads" id="list"></ul>
+
+  <footer>
+    <p class="sign">Con amor, Juan &amp; Sofia</p>
+    <p class="demo" id="demo" hidden>Modo demostración: las fotos todavía no se guardan.</p>
+  </footer>
+</main>
+
+<div class="thanks" id="thanks" role="dialog" aria-live="polite" aria-label="Gracias">
+  <div class="card">
+    <div class="script foil">¡Gracias!</div>
+    <p>Tus recuerdos ya forman parte de nuestra historia.</p>
+  </div>
+</div>
+
+<script>
+  // EDITAR: pega aquí la URL /exec de Apps Script. Vacío = modo demostración.
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbx2XH-TX_VpD_1pGpN8KAtrfEWSCbXda0xM99sWn4yKBEJUtfAUM_PAYr0oj23zkSkGXA/exec';
+  const MAX_BYTES = 30 * 1024 * 1024; // igual que MAX_MB en Code.gs
+
+  const $ = id => document.getElementById(id);
+  const queue = [];
+  let busy = false, saved = 0, batchSaved = 0;
+
+  if (!ENDPOINT) $('demo').hidden = false;
+  $('btnCamera').onclick = () => $('inCamera').click();
+  $('btnGallery').onclick = () => $('inGallery').click();
+  for (const id of ['inCamera', 'inGallery']) {
+    $(id).onchange = e => { [...e.target.files].forEach(add); e.target.value = ''; };
+  }
+  window.addEventListener('beforeunload', e => { if (busy) { e.preventDefault(); e.returnValue = ''; } });
+
+  function add(file) {
+    const li = document.createElement('li');
+    li.className = 'item';
+    const isVideo = file.type.startsWith('video/') || /\.(mov|mp4|m4v|webm|3gp)$/i.test(file.name);
+    const url = URL.createObjectURL(file);
+    li.innerHTML = (isVideo
+        ? `<video class="thumb" src="${url}#t=0.1" muted playsinline preload="metadata"></video>`
+        : `<img class="thumb" src="${url}" alt="">`) +
+      `<div class="meta"><div class="fname"></div><div class="status">En espera…</div><div class="bar"><i></i></div></div>`;
+    li.querySelector('.fname').textContent = file.name || 'Foto';
+    $('list').prepend(li);
+    const job = { file, li, isVideo };
+    li.onclick = () => { if (li.classList.contains('error')) { li.classList.remove('error'); queue.push(job); run(); } };
+    queue.push(job);
+    run();
+  }
+
+  async function run() {
+    if (busy) return;
+    busy = true;
+    while (queue.length) {
+      const job = queue.shift();
+      const status = job.li.querySelector('.status'), bar = job.li.querySelector('.bar i');
+      try {
+        const file = await prepare(job);
+        status.textContent = 'Enviando…';
+        bar.classList.add('sending');
+        await send(file, job);
+        bar.classList.remove('sending');
+        bar.style.width = '100%';
+        job.li.classList.add('done');
+        status.textContent = 'Guardada en el álbum ✓';
+        saved++; batchSaved++;
+        $('count').textContent = `${saved} ${saved === 1 ? 'recuerdo compartido' : 'recuerdos compartidos'}`;
+      } catch (err) {
+        job.li.classList.add('error');
+        bar.classList.remove('sending');
+        bar.style.width = '0';
+        status.textContent = (err.message || 'No se pudo enviar') + ' · Toca para reintentar';
+      }
+    }
+    busy = false;
+    if (batchSaved) { thank(); batchSaved = 0; }
+  }
+
+  // Fotos enormes se reducen a 4000 px; los videos tienen que caber en el límite.
+  async function prepare({ file, isVideo }) {
+    if (file.size <= MAX_BYTES) return file;
+    if (isVideo) throw new Error('Video muy largo (máx. ~30 MB)');
+    const img = await new Promise((ok, fail) => {
+      const i = new Image(); i.onload = () => ok(i); i.onerror = () => fail(new Error('Formato no compatible'));
+      i.src = URL.createObjectURL(file);
+    });
+    const k = Math.min(1, 4000 / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement('canvas');
+    c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    const blob = await new Promise(ok => c.toBlob(ok, 'image/jpeg', 0.9));
+    return new File([blob], file.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' });
+  }
+
+  function toBase64(file) {
+    return new Promise((ok, fail) => {
+      const r = new FileReader();
+      r.onload = () => ok(String(r.result).split(',')[1]);
+      r.onerror = () => fail(new Error('No se pudo leer el archivo'));
+      r.readAsDataURL(file);
+    });
+  }
+
+  async function send(file, job) {
+    if (!ENDPOINT) return new Promise(r => setTimeout(r, 900)); // demostración: simula el envío
+    const body = JSON.stringify({
+      guest: $('guest').value.trim(),
+      filename: file.name || 'foto',
+      mimeType: file.type || (job.isVideo ? 'video/mp4' : 'image/jpeg'),
+      data: await toBase64(file)
+    });
+    // fetch simple (text/plain, sin listeners de progreso): Apps Script no responde al preflight CORS
+    let res = {};
+    try { res = await (await fetch(ENDPOINT, { method: 'POST', body })).json(); }
+    catch (_) { throw new Error('Sin conexión'); }
+    if (!res.ok) throw new Error(res.error || 'No se pudo enviar');
+  }
+
+  function thank() {
+    const t = $('thanks'), card = t.querySelector('.card');
+    for (let i = 0; i < 26; i++) {
+      const s = document.createElement('span');
+      s.className = 'spark';
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px');
+      s.style.animationDelay = Math.random() * .9 + 's';
+      t.appendChild(s);
+      setTimeout(() => s.remove(), 4000);
+    }
+    t.classList.add('show');
+    clearTimeout(thank.timer);
+    thank.timer = setTimeout(() => t.classList.remove('show'), 3600);
+    t.onclick = () => t.classList.remove('show');
+  }
+</script>
+</body>
+</html>
